@@ -1,0 +1,78 @@
+{% extends "properties/base.html" %}
+
+{% block content %}
+<div class="detail-hero">
+    <h1>{{ property.title }}</h1>
+    <span class="detail-type-badge">{{ property.get_property_type_display }}</span>
+</div>
+
+<div class="detail-content">
+    <div class="row g-4 align-items-start">
+        <!-- LEFT: Image -->
+        <div class="col-12 col-md-5">
+            {% if property.image %}
+            <img src="{{ property.image.url }}" alt="{{ property.title }}" class="detail-image">
+            {% else %}
+            <div class="detail-image-placeholder">
+                {% if property.property_type == 'apartment' %}🏢
+                {% elif property.property_type == 'house' %}🏡
+                {% elif property.property_type == 'studio' %}🛋️
+                {% elif property.property_type == 'villa' %}🏊
+                {% elif property.property_type == 'office' %}🏬
+                {% elif property.property_type == 'land' %}🌅
+                {% elif property.property_type == 'commercial' %}🏪
+                {% else %}🏠{% endif %}
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- RIGHT: Details -->
+        <div class="col-12 col-md-7">
+            <div class="detail-info-card">
+                <div class="detail-row">
+                    <span class="detail-label">Agency</span>
+                    <span class="detail-value">{{ property.agency.name }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Type</span>
+                    <span class="detail-value">{{ property.get_property_type_display }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Status</span>
+                    <span class="detail-value">
+                        <span class="status-badge status-{{ property.status }}">{{ property.get_status_display }}</span>
+                    </span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Location</span>
+                    <span class="detail-value">{{ property.location }}, {{ property.city }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Area</span>
+                    <span class="detail-value">{{ property.area|floatformat:2 }} m²</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Rooms</span>
+                    <span class="detail-value">{{ property.rooms }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Floor</span>
+                    <span class="detail-value">{{ property.floor }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Year Built</span>
+                    <span class="detail-value">{{ property.year_built }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Price</span>
+                    <span class="detail-value detail-price">€{{ property.price|floatformat:2 }}</span>
+                </div>
+
+                <a href="/index/" class="btn-back">
+                    ← Back to listings
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

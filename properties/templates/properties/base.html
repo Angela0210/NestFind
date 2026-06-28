@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NestFind – Real Estate Listings</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green-dark: #2d6a4f;
+            --green-mid: #40916c;
+            --green-accent: #52b788;
+            --green-light: #d8f3dc;
+            --text-dark: #1b1b1b;
+            --text-muted: #6c757d;
+            --bg-light: #f8f9fa;
+            --card-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: #f4f5f0;
+            color: var(--text-dark);
+            margin: 0;
+        }
+
+        /* NAVBAR */
+        .site-navbar {
+            background-color: var(--green-dark);
+            padding: 14px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .navbar-brand-custom {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: -0.5px;
+            text-decoration: none;
+        }
+
+        .navbar-brand-custom span {
+            color: var(--green-accent);
+        }
+
+        .navbar-tagline {
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: rgba(255,255,255,0.6);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        /* PAGE HERO */
+        .page-hero {
+            background-color: var(--green-dark);
+            padding: 36px 40px 32px;
+            color: #fff;
+        }
+
+        .page-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            margin: 0 0 10px;
+            line-height: 1.1;
+        }
+
+        .page-hero h1 span {
+            color: var(--green-accent);
+        }
+
+        .listings-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            color: rgba(255,255,255,0.9);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 20px;
+            letter-spacing: 0.04em;
+        }
+
+        /* CONTENT AREA */
+        .content-area {
+            padding: 36px 40px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* PROPERTY CARDS */
+        .property-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            height: 100%;
+        }
+
+        .property-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 28px rgba(0,0,0,0.13);
+            color: inherit;
+        }
+
+        .property-card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            background: #e9ecef;
+        }
+
+        .property-card-img-placeholder {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #d8f3dc, #b7e4c7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--green-mid);
+            font-size: 2.5rem;
+        }
+
+        .property-card-body {
+            padding: 18px 20px 20px;
+        }
+
+        .property-type-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--green-mid);
+            margin-bottom: 6px;
+        }
+
+        .property-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+            line-height: 1.35;
+        }
+
+        .property-location {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 14px;
+        }
+
+        .property-location svg {
+            flex-shrink: 0;
+        }
+
+        .property-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .property-price {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--green-dark);
+        }
+
+        .status-badge {
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 20px;
+            letter-spacing: 0.04em;
+        }
+
+        .status-for_sale { background: #d8f3dc; color: var(--green-dark); }
+        .status-for_rent { background: #e3f2fd; color: #1565c0; }
+        .status-sold     { background: #fce4ec; color: #b71c1c; }
+        .status-rented   { background: #fff8e1; color: #f57f17; }
+
+        /* DETAILS PAGE */
+        .detail-hero {
+            background-color: var(--green-dark);
+            padding: 36px 40px 28px;
+            color: #fff;
+        }
+
+        .detail-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 0 0 12px;
+        }
+
+        .detail-type-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 4px;
+        }
+
+        .detail-content {
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .detail-image {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .detail-image-placeholder {
+            width: 100%;
+            height: 380px;
+            background: linear-gradient(135deg, #d8f3dc, #b7e4c7);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--green-mid);
+        }
+
+        .detail-info-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 32px 36px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .detail-row:last-of-type {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .detail-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            text-align: right;
+        }
+
+        .detail-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--green-dark);
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 20px;
+            padding: 10px 22px;
+            background: transparent;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            color: var(--text-dark);
+            font-size: 0.88rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-back:hover {
+            background: var(--green-dark);
+            border-color: var(--green-dark);
+            color: #fff;
+        }
+
+        /* EMPTY STATE */
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-state .icon {
+            font-size: 3.5rem;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="site-navbar">
+        <a href="/index/" class="navbar-brand-custom">Nest<span>Find</span></a>
+        <span class="navbar-tagline">Real Estate Listings</span>
+    </nav>
+
+    {% block content %}{% endblock %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

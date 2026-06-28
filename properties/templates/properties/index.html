@@ -1,0 +1,57 @@
+{% extends "properties/base.html" %}
+
+{% block content %}
+<div class="page-hero">
+    <h1>All <span>Properties</span></h1>
+    <span class="listings-badge">{{ properties|length }} listing{{ properties|length|pluralize }} available</span>
+</div>
+
+<div class="content-area">
+    {% if properties %}
+    <div class="row g-4">
+        {% for prop in properties %}
+        <div class="col-12 col-sm-6 col-lg-3">
+            <a href="/details/{{ prop.id }}/" class="property-card">
+                {% if prop.image %}
+                <img src="{{ prop.image.url }}" alt="{{ prop.title }}" class="property-card-img">
+                {% else %}
+                <div class="property-card-img-placeholder">
+                    {% if prop.property_type == 'apartment' %}🏢
+                    {% elif prop.property_type == 'house' %}🏡
+                    {% elif prop.property_type == 'studio' %}🛋️
+                    {% elif prop.property_type == 'villa' %}🏊
+                    {% elif prop.property_type == 'office' %}🏬
+                    {% elif prop.property_type == 'land' %}🌅
+                    {% elif prop.property_type == 'commercial' %}🏪
+                    {% else %}🏠{% endif %}
+                </div>
+                {% endif %}
+
+                <div class="property-card-body">
+                    <div class="property-type-label">{{ prop.get_property_type_display }}</div>
+                    <div class="property-title">{{ prop.title }}</div>
+                    <div class="property-location">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                            <circle cx="12" cy="9" r="2.5"/>
+                        </svg>
+                        {{ prop.city }}
+                    </div>
+                    <div class="property-card-footer">
+                        <span class="property-price">€{{ prop.price|floatformat:2 }}</span>
+                        <span class="status-badge status-{{ prop.status }}">{{ prop.get_status_display }}</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="icon">🏠</div>
+        <h4>No properties listed yet</h4>
+        <p>Add properties through the <a href="/admin/">Admin Panel</a>.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
